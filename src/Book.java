@@ -1,10 +1,12 @@
 public class Book {
+    private Author author;
     private String title;
     private int publicationYear;
 
     public Book(String title,int publicationYear, Author author) {
         this.title = title;
         this.publicationYear = publicationYear;
+        this.author = author;
     }
 
     public String getTitle() {
@@ -15,11 +17,19 @@ public class Book {
         return publicationYear;
     }
 
+    public String getAuthor() {
+        return author.getName() + " " + author.getSurname();
+    }
+
     public void setTitle(String title) {
         this.title = title;
     }
 
     public void setPublicationYear(int publicationYear) {
         this.publicationYear = publicationYear;
+    }
+
+    public void setAuthor(Author author) {
+        this.author = author;
     }
 }
