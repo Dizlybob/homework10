@@ -32,4 +32,21 @@ public class Book {
     public void setAuthor(Author author) {
         this.author = author;
     }
+
+    public String toString() {
+        return "Книга: " + title + " Дата выпуска: " + publicationYear + "г. Автор: " + author.toString();
+    }
+
+    public boolean equals(Object other) {
+        if (this.getClass() != other.getClass()) {
+            return false;
+        }
+        Book b2 = (Book) other;
+        return title.equals(b2.title);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(title);
+    }
 }

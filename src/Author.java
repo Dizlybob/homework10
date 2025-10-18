@@ -22,5 +22,21 @@ public class Author {
         public void setSurname(String surname) {
             this.surname = surname;
         }
+
+        public String toString() {
+            return name + " " + surname;
+        }
+
+        public boolean equals(Object other) {
+            if (this.getClass() != other.getClass()) {
+                return false;
+            }
+            Author a2 = (Author) other;
+            return surname.equals(a2.surname);
+        }
+
+        public int hashCode() {
+            return java.util.Objects.hash(surname);
+        }
 }
 
