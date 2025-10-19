@@ -33,20 +33,26 @@ public class Book {
         this.author = author;
     }
 
+    @Override
     public String toString() {
         return "Книга: " + title + " Дата выпуска: " + publicationYear + "г. Автор: " + author.toString();
     }
 
+    @Override
     public boolean equals(Object other) {
-        if (this.getClass() != other.getClass()) {
+        if (this == other) {
+            return true;
+        }
+        if (getClass() != other.getClass() || this == null || other == null) {
             return false;
         }
         Book b2 = (Book) other;
-        return title.equals(b2.title);
+        return title.equals(b2.title) && getPublicationYear() == b2.getPublicationYear() && author.equals(b2.author);
     }
+
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(title);
+        return java.util.Objects.hash(title,publicationYear,author);
     }
 }
